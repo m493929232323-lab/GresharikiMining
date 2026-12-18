@@ -1,10 +1,10 @@
 package ru.greshariki.mining;
 
+import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
-import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Item;
@@ -12,14 +12,12 @@ import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.util.Transformation;
 import org.joml.AxisAngle4f;
 import org.joml.Vector3f;
 
-import java.io.File;
-import java.util.HashMap;
 import java.util.Locale;
-import java.util.Map;
 import java.util.Random;
 import java.util.UUID;
 
@@ -27,8 +25,8 @@ public class MoneyManager {
 
     private final GresharikiMining plugin;
     private final Random random = new Random();
-    private final Map<UUID, Double> balances = new HashMap<>();
-    private final File balancesFile;
+
+    private static Economy econ;
 
     public static NamespacedKey MONEY_KEY;
     public static NamespacedKey AMOUNT_KEY;
@@ -36,41 +34,33 @@ public class MoneyManager {
 
     public MoneyManager(GresharikiMining plugin) {
         this.plugin = plugin;
-        this.balancesFile = new File(plugin.getDataFolder(), "balances.yml");
         MONEY_KEY = new NamespacedKey(plugin, "money");
         AMOUNT_KEY = new NamespacedKey(plugin, "amount");
         HOLO_KEY = new NamespacedKey(plugin, "hologram");
     }
 
-    public void load() {
-        if (!balancesFile.exists()) return;
-        YamlConfiguration cfg = YamlConfiguration.loadConfiguration(balancesFile);
-        for (String key : cfg.getKeys(false)) {
-            try {
-                balances.put(UUID.fromString(key), cfg.getDouble(key));
-            } catch (IllegalArgumentException ignored) {}
+    /** Подключаемся к экономике через Vault. Вызвать из onEnable(). */
+    public static boolean setupEconomy(GresharikiMining plugin) {
+        RegisteredServiceProvider<Economy> rsp =
+                plugin.getServer().getServicesManager().getRegistration(Economy.class);
+        if (rsp == null) {
+            return false;
         }
-    }
-
-    public void save() {
-        YamlConfiguration cfg = new YamlConfiguration();
-        for (Map.Entry<UUID, Double> e : balances.entrySet()) {
-            cfg.set(e.getKey().toString(), e.getValue());
-        }
-        try {
-            cfg.save(balancesFile);
-        } catch (Exception ex) {
-            plugin.getLogger().severe("Не удалось сохранить balances.yml: " + ex.getMessage());
-        }
+        econ = rsp.getProvider();
+        return true;
     }
 
     public double getBalance(Player player) {
-        return balances.getOrDefault(player.getUniqueId(), 0.0);
+        if (econ == null) return 0.0;
+        return econ.getBalance(player);
     }
 
     public void addBalance(Player player, double amount) {
-        balances.merge(player.getUniqueId(), amount, Double::sum);
-        save();
+        if (econ == null) {
+            plugin.getLogger().warning("Экономика не подключена — монета потеряна!");
+            return;
+        }
+        econ.depositPlayer(player, amount);
     }
 
     /** Случайная сумма от min до max с одним знаком после запятой. */

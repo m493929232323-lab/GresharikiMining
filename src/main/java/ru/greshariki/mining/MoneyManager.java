@@ -30,9 +30,9 @@ public class MoneyManager {
     private final Map<UUID, Double> balances = new HashMap<>();
     private final File balancesFile;
 
-    public static final NamespacedKey MONEY_KEY;
-    public static final NamespacedKey AMOUNT_KEY;
-    public static final NamespacedKey HOLO_KEY;
+    public static NamespacedKey MONEY_KEY;
+    public static NamespacedKey AMOUNT_KEY;
+    public static NamespacedKey HOLO_KEY;
 
     public MoneyManager(GresharikiMining plugin) {
         this.plugin = plugin;

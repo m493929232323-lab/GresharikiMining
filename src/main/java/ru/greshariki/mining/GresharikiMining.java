@@ -13,15 +13,18 @@ public class GresharikiMining extends JavaPlugin {
     public void onEnable() {
         saveDefaultConfig();
         moneyManager = new MoneyManager(this);
-        moneyManager.load();
+
+        if (!MoneyManager.setupEconomy(this)) {
+            getLogger().warning("Vault или экономика не найдены — монеты не будут начисляться!");
+        }
+
         getServer().getPluginManager().registerEvents(new OreListener(this, moneyManager), this);
         getLogger().info("GresharikiMining включен! Деньги за руду работают.");
     }
 
     @Override
     public void onDisable() {
-        if (moneyManager != null) moneyManager.save();
-        getLogger().info("GresharikiMining выключен, балансы сохранены.");
+        getLogger().info("GresharikiMining выключен.");
     }
 
     @Override

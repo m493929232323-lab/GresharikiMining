@@ -1,0 +1,7 @@
+name: GresharikiMining
+version: 1.0.0
+main: ru.greshariki.mining.GresharikiMining
+api-version: '1.21'
+commands:
+  money:
+    description: Показать баланс денег

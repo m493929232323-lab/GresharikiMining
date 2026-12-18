@@ -1,0 +1,21 @@
+# Шанс выпадения денег из руды в процентах (100 = всегда)
+chance: 100.0
+
+# Сколько денег даёт каждая руда: min — минимум, max — максимум (дробные суммы)
+ores:
+  COAL_ORE: {min: 10.0, max: 30.0}
+  DEEPSLATE_COAL_ORE: {min: 10.0, max: 30.0}
+  COPPER_ORE: {min: 10.0, max: 30.0}
+  DEEPSLATE_COPPER_ORE: {min: 10.0, max: 30.0}
+  IRON_ORE: {min: 25.0, max: 60.0}
+  DEEPSLATE_IRON_ORE: {min: 25.0, max: 60.0}
+  GOLD_ORE: {min: 40.0, max: 90.0}
+  DEEPSLATE_GOLD_ORE: {min: 40.0, max: 90.0}
+  LAPIS_ORE: {min: 30.0, max: 70.0}
+  DEEPSLATE_LAPIS_ORE: {min: 30.0, max: 70.0}
+  REDSTONE_ORE: {min: 30.0, max: 70.0}
+  DEEPSLATE_REDSTONE_ORE: {min: 30.0, max: 70.0}
+  DIAMOND_ORE: {min: 100.0, max: 250.0}
+  DEEPSLATE_DIAMOND_ORE: {min: 100.0, max: 250.0}
+  EMERALD_ORE: {min: 120.0, max: 300.0}
+  DEEPSLATE_EMERALD_ORE: {min: 120.0, max: 300.0}

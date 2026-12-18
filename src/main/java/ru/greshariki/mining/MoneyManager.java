@@ -107,7 +107,7 @@ public class MoneyManager {
         Item item = loc.getWorld().dropItem(loc, stack);
         item.getPersistentDataContainer().set(MONEY_KEY, PersistentDataType.BYTE, (byte) 1);
         item.getPersistentDataContainer().set(AMOUNT_KEY, PersistentDataType.DOUBLE, amount);
-        item.setPickupDelay(32767);
+        item.setPickupDelay(20);
 
         TextDisplay holo = loc.getWorld().spawn(loc.clone().add(0, 0.4, 0), TextDisplay.class, d -> {
             d.setText("§e+" + formatMoney(amount));
